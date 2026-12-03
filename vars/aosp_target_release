@@ -1,2 +1,2 @@
-# Updated manually
-aosp_target_release=cp2a
+# Updated for android17-qpr2-release
+aosp_target_release=cp4a
