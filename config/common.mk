@@ -1,5 +1,6 @@
 # Allow vendor/extra to override any property by setting it first
 $(call inherit-product-if-exists, vendor/extra/product.mk)
+$(call inherit-product-if-exists, vendor/custom/config/pre.mk)
 
 # Exclude repos from bp scanning
 PRODUCT_SOURCE_ROOT_DIRS += -kernel/platform
@@ -121,11 +122,13 @@ $(call enforce-product-packages-exist-internal,$(lastword $(_include_stack)),pro
 endif
 
 # Bootanimation
+ifneq ($(WITH_LINEAGE_BOOTANIMATION),false)
 TARGET_SCREEN_WIDTH ?= 1080
 TARGET_SCREEN_HEIGHT ?= 1920
 PRODUCT_PACKAGES += \
     bootanimation.zip \
     bootanimation-dark.zip
+endif
 
 # Lineage interfaces
 PRODUCT_PACKAGES += \
@@ -183,7 +186,9 @@ PRODUCT_PRODUCT_PROPERTIES += \
 endif
 
 # Audio files
+ifneq ($(WITH_LINEAGE_AUDIO),false)
 $(call inherit-product, vendor/lineage/audio/audio.mk)
+endif
 
 # SetupWizard
 PRODUCT_PRODUCT_PROPERTIES += \
@@ -204,6 +209,8 @@ PRODUCT_EXTRA_RECOVERY_KEYS += \
     vendor/lineage/build/target/product/security/lineage
 
 include vendor/lineage/config/version.mk
+
+$(call inherit-product-if-exists, vendor/custom/config/common.mk)
 
 -include vendor/lineage-priv/keys/keys.mk
 
