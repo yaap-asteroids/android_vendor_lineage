@@ -116,6 +116,7 @@ func (g *Module) GeneratedDeps() android.Paths {
 func (g *Module) DepsMutator(ctx android.BottomUpMutatorContext) {
 	android.ExtractSourcesDeps(ctx, g.properties.Dep_files)
 	android.ExtractSourcesDeps(ctx, g.properties.Tool_files)
+	ctx.AddHostToolDependencies("sbox")
 	if g, ok := ctx.Module().(*Module); ok {
 		if len(g.properties.Tools) > 0 {
 			ctx.AddFarVariationDependencies(ctx.Config().BuildOSTarget.Variations(),
@@ -147,6 +148,8 @@ func (g *Module) GenerateAndroidBuildActions(ctx android.ModuleContext) {
 	if len(g.properties.Tools) > 0 {
 		ctx.VisitDirectDepsProxyAllowDisabled(func(module android.ModuleProxy) {
 			switch ctx.OtherModuleDependencyTag(module) {
+			case android.HostToolDepTag:
+				// Host tools added via AddHostToolDependencies (e.g. sbox)
 			case hostToolDepTag:
 				tool := ctx.OtherModuleName(module)
 				if h := android.GetHostToolInfo(ctx, module); h != nil {
