@@ -1,6 +1,6 @@
 # Allow vendor/extra to override any property by setting it first
 $(call inherit-product-if-exists, vendor/extra/product.mk)
-$(call inherit-product-if-exists, vendor/custom/config/pre.mk)
+$(call inherit-product-if-exists, vendor/caosp/config/pre.mk)
 
 # Exclude repos from bp scanning
 PRODUCT_SOURCE_ROOT_DIRS += -kernel/platform
@@ -210,9 +210,9 @@ PRODUCT_EXTRA_RECOVERY_KEYS += \
 
 include vendor/lineage/config/version.mk
 
-$(call inherit-product-if-exists, vendor/custom/config/common.mk)
+$(call inherit-product-if-exists, vendor/caosp/config/common.mk)
 
--include vendor/lineage-priv/keys/keys.mk
+-include vendor/caosp-priv/keys/keys.mk
 
 -include $(WORKSPACE)/build_env/image-auto-bits.mk
 -include vendor/lineage/config/partner_gms.mk
