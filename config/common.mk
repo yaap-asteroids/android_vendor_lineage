@@ -122,9 +122,9 @@ $(call enforce-product-packages-exist-internal,$(lastword $(_include_stack)),pro
 endif
 
 # Bootanimation
-ifneq ($(WITH_LINEAGE_BOOTANIMATION),false)
 TARGET_SCREEN_WIDTH ?= 1080
 TARGET_SCREEN_HEIGHT ?= 1920
+ifneq ($(WITH_LINEAGE_BOOTANIMATION),false)
 PRODUCT_PACKAGES += \
     bootanimation.zip \
     bootanimation-dark.zip
