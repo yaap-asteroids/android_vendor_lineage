@@ -1,3 +1,5 @@
+-include vendor/caosp/config/pre.mk
+
 # Inherit common mobile Lineage stuff
 $(call inherit-product, vendor/lineage/config/common.mk)
 

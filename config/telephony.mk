@@ -1,3 +1,5 @@
+-include vendor/caosp/config/pre.mk
+
 # GMS
 ifeq ($(WITH_GMS),true)
 WITH_GMS_COMMS_SUITE := true
