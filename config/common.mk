@@ -210,6 +210,9 @@ PRODUCT_EXTRA_RECOVERY_KEYS += \
 
 include vendor/lineage/config/version.mk
 
+# Use one scudo TSD per CPU
+MALLOC_SCUDO_TSDS_MAX := true
+
 $(call inherit-product-if-exists, vendor/caosp/config/common.mk)
 
 -include vendor/caosp-priv/keys/keys.mk
