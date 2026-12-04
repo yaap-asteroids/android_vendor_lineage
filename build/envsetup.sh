@@ -12,11 +12,11 @@ function check_product()
         echo "Couldn't locate the top of the tree. Try setting TOP." >&2
         return
     fi
-    if (echo -n $1 | grep -q -e "^lineage_") ; then
-        LINEAGE_BUILD=$(echo -n $1 | sed -e 's/^lineage_//g')
-    else
-        LINEAGE_BUILD=
-    fi
+    case "$1" in
+        candy_*) LINEAGE_BUILD=${1#candy_} ;;
+        lineage_*) LINEAGE_BUILD=${1#lineage_} ;;
+        *) LINEAGE_BUILD= ;;
+    esac
     export LINEAGE_BUILD
 
         TARGET_PRODUCT=$1 \
@@ -59,7 +59,12 @@ function breakfast()
                 variant="userdebug"
             fi
 
-            lunch lineage_$target-$aosp_target_release-$variant
+            case "$target" in
+                candy_*|lineage_*) product=$target ;;
+                asteroids) product=candy_asteroids ;;
+                *) product=lineage_$target ;;
+            esac
+            lunch $product-$aosp_target_release-$variant
         fi
     fi
     return $?
@@ -70,8 +75,12 @@ alias bib=breakfast
 function eat()
 {
     if [ "$OUT" ] ; then
-        ZIPPATH=`ls -tr "$OUT"/lineage-*.zip | tail -1`
-        if [ ! -f $ZIPPATH ] ; then
+        local package_prefix=lineage
+        if [[ "$(_get_build_var_cached TARGET_PRODUCT)" == candy_asteroids ]]; then
+            package_prefix=candyos
+        fi
+        local ZIPPATH=$(ls -tr "$OUT"/"$package_prefix"-*.zip 2>/dev/null | tail -1)
+        if [[ -z "$ZIPPATH" || ! -f "$ZIPPATH" ]]; then
             echo "Nothing to eat"
             return 1
         fi
@@ -82,7 +91,7 @@ function eat()
             echo "Rebooting to sideload for install"
             adb reboot sideload-auto-reboot
             adb wait-for-sideload
-            adb sideload $ZIPPATH
+            adb sideload "$ZIPPATH"
         else
             echo "The connected device does not appear to be $LINEAGE_BUILD, run away!"
         fi
