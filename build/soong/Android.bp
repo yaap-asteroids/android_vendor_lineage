@@ -32,6 +32,9 @@ lineage_generator {
          "else " +
          "    $(PATH_OVERRIDE_SOONG) $(KERNEL_MAKE_CMD) $(KERNEL_MAKE_FLAGS) -C $(TARGET_KERNEL_SOURCE) O=$(KERNEL_BUILD_OUT_PREFIX)$(genDir) ARCH=$(KERNEL_ARCH) $(KERNEL_CROSS_COMPILE) headers_install; " +
          "fi; " +
+         "if [ -n \"$(TARGET_KERNEL_EXT_MODULE_ROOT)\" ] && [ -d \"$(TARGET_KERNEL_EXT_MODULE_ROOT)\" ]; then " +
+         "    find $(TARGET_KERNEL_EXT_MODULE_ROOT) -type d -name uapi -exec cp -af {}/. $(KERNEL_BUILD_OUT_PREFIX)$(genDir)/usr/include/ \\; ; " +
+         "fi; " +
          "vendor/lineage/tools/clean_headers.sh $(KERNEL_BUILD_OUT_PREFIX)$(genDir))",
 
     // Directories that can be imported by a cc_* module generated_headers property
