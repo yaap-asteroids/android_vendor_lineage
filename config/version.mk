@@ -37,7 +37,13 @@ LINEAGE_VERSION := $(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(LINEAGE_V
 # Display version
 LINEAGE_DISPLAY_VERSION := $(PRODUCT_VERSION_MAJOR)-$(LINEAGE_VERSION_SUFFIX)
 
+# CandyOS version, shown in About phone and used for the OTA zip name.
+CANDY_VERSION ?= 1.0
+CANDY_DISPLAY_VERSION := $(CANDY_VERSION)-$(LINEAGE_VERSION_SUFFIX)
+
 PRODUCT_PRODUCT_PROPERTIES += \
+    ro.candy.version=$(CANDY_VERSION) \
+    ro.candy.display.version=$(CANDY_DISPLAY_VERSION) \
     ro.lineage.version=$(LINEAGE_VERSION) \
     ro.lineage.display.version=$(LINEAGE_DISPLAY_VERSION) \
     ro.lineage.build.version=$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR) \
